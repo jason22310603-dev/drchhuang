@@ -6,7 +6,7 @@
 
 ## Workers 與部署邊界
 
-根目錄 wrangler.jsonc 指定 Worker drchhuang、compatibility_date 2026-12-10、assets.directory 為點號、not_found_handling 為 404-page。網站檔案實際在下一層。以此設定從 repo 根目錄直接部署，根路徑和絕對資源路徑會對不到檔案。合併前另行修正資產目錄為 ./drchhuang-venus-v2，或在有預覽證據時採用等效配置。現有 .assetsignore 未排除 AGENTS.md，應先確認部署清單只含公開資產。保留 _headers 與 404.html 在資產根目錄。
+根目錄 wrangler.jsonc 指定 Worker drchhuang、compatibility_date 2026-12-10、assets.directory 為 ./drchhuang-venus-v2，並使用 404-page。只將公開網站檔案放入此目錄。維護文件與部署設定放在 repository 根目錄，_headers 與 404.html 留在資產根目錄。
 
 ## 醫療衛教與搜尋
 

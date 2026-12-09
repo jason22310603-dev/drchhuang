@@ -1,0 +1,12 @@
+.git/
+.github/
+.wrangler/
+node_modules/
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+README.md
+package.json
+package-lock.json
+*.zip
+.DS_Store

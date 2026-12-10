@@ -2,7 +2,7 @@
   "name": "drchhuang",
   "compatibility_date": "2026-12-10",
   "assets": {
-    "directory": ".",
+    "directory": "./drchhuang-venus-v2",
     "not_found_handling": "404-page"
   }
 }

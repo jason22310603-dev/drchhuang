@@ -12,15 +12,22 @@ copy.onclick = async () => {
   }
 };
 
-// Count requests by path in Cloudflare. Never delay contact navigation.
-function countClinicEvent(name) {
-  fetch('/clinic-events/' + name + '.txt', {
-    cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true
+function countClinicEvent(action) {
+  const context = window.clinicSource || {};
+  const fresh = Date.now() - context.time < 1800000;
+  fetch('/clinic-event', {
+    method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+    headers: {
+      'X-Clinic-Action': action,
+      'X-Clinic-Article': fresh ? context.article : 'none',
+      'X-Clinic-Source': fresh ? context.source : 'unknown',
+      'X-Clinic-Mode': context.test || navigator.webdriver ? 'test' : 'live'
+    }
   }).catch(() => {});
 }
-clinic.addEventListener('click', event => {
+document.querySelector('#contact').addEventListener('click', event => {
   const link = event.target.closest('a[data-clinic]');
-  if (link) countClinicEvent(link.dataset.clinic);
+  if (link && event.isTrusted) countClinicEvent(link.dataset.clinic);
 });
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {

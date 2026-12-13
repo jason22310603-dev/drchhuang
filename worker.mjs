@@ -1,0 +1,33 @@
+const actions = new Set(['view','line','station','yonghe','banqiao','xinzhuang','email']);
+const articles = new Set(['none','thread-lift','jowls','biostimulators','filler-safety','energy-devices']);
+const sources = new Set(['google','ai','other','unknown']);
+const automated = /bot|spider|crawler|headless|curl|wget|python|lighthouse|preview|monitor|scanner|playwright|httpclient/i;
+function reply(status) {
+  return new Response(null, { status, headers: { 'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin' } });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname !== '/clinic-event') return env.ASSETS.fetch(request);
+    if (request.method !== 'POST') return reply(405);
+    const h = request.headers;
+    if (url.origin !== 'https://drchhuang.com' || url.search ||
+        h.get('Origin') !== url.origin ||
+        (h.has('Sec-Fetch-Site') && h.get('Sec-Fetch-Site') !== 'same-origin')) return reply(403);
+    // Only allow enumerated fields. Never copy headers, URLs or bodies into logs.
+    const action = h.get('X-Clinic-Action');
+    const article = h.get('X-Clinic-Article');
+    const source = h.get('X-Clinic-Source');
+    if (!actions.has(action) || !articles.has(article) || !sources.has(source)) return reply(400);
+    const ua = h.get('user-agent');
+    const test = h.get('X-Clinic-Mode') === 'test';
+    const bot = !ua || automated.test(ua) || request.cf?.botManagement?.verifiedBot;
+    if (!test && bot) return reply(204);
+    console.log({ message: test ? 'clinic_test' : 'clinic_event', action,
+      article: test ? 'none' : article, source: test ? 'unknown' : source });
+    return reply(204);
+  }
+};

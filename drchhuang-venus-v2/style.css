@@ -16,5 +16,8 @@
 .clinic .muted{font-size:14px}
 #appointment-message{margin-bottom:0}
 #copy-message{cursor:pointer;background:none;text-decoration:underline;font-size:15px;padding:10px 0;border:0;margin-bottom:8px}
-.clinic-mail{font:19px Georgia,serif;text-decoration:none;border-top:1px solid var(--line);margin-top:26px;padding-top:24px}
+.clinic-mail{font:19px Georgia,serif;text-decoration:none}
+.collaboration{text-align:center;border-top:1px solid var(--line);margin-top:26px;padding-top:30px}
+.collaboration h2{margin-bottom:4px}
+.collaboration p{font:italic 16px/1.6 Georgia,serif;color:#855b2d;margin-bottom:4px}
 @media(max-width:760px){.clinic{grid-template-columns:100%;gap:20px}.clinic .btn{font-size:14px}}

@@ -1,17 +1,4 @@
 const clinic = document.querySelector('.clinic');
-const copy = document.querySelector('#copy-message');
-copy.hidden = false;
-copy.onclick = async () => {
-  const message = document.querySelector('#appointment-message');
-  try {
-    await navigator.clipboard.writeText(message.textContent);
-    copy.textContent = '已複製';
-  } catch {
-    window.getSelection().selectAllChildren(message);
-    copy.textContent = '請手動複製選取文字';
-  }
-};
-
 function countClinicEvent(action) {
   const context = window.clinicSource || {};
   const fresh = Date.now() - context.time < 1800000;

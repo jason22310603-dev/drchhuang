@@ -6,3 +6,15 @@
 .credentials{margin:0;padding-left:1.2em}
 .credentials li{margin-bottom:7px;text-wrap:pretty}
 .credentials li::marker{color:var(--accent,#963e30)}
+
+.clinic{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:4%;max-width:1040px;margin:auto}
+.clinic img{width:100%;height:auto;display:block}
+.clinic h3{font:600 26px "Songti TC",serif}
+.clinic .btn,.save-calendar,.clinic-mail{display:block;text-align:center;padding:11px 4px;margin:0}
+.clinic a:not(.btn),.clinic-mail,#copy-message{color:var(--accent)}
+.clinic-phones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.clinic .muted{font-size:14px}
+#appointment-message{margin-bottom:0}
+#copy-message{cursor:pointer;background:none;text-decoration:underline;font-size:15px;padding:10px 0;border:0;margin-bottom:8px}
+.clinic-mail{font:19px Georgia,serif;text-decoration:none;border-top:1px solid var(--line);margin-top:26px;padding-top:24px}
+@media(max-width:760px){.clinic{grid-template-columns:100%;gap:20px}.clinic .btn{font-size:14px}}

@@ -18,3 +18,8 @@
 .collaboration h2{margin-bottom:4px}
 .collaboration p{font:italic 16px/1.6 Georgia,serif;color:#855b2d;margin-bottom:4px}
 @media(max-width:760px){.clinic{grid-template-columns:100%;gap:20px}.clinic .btn{font-size:14px}}
+
+.profile .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin:0 0 24px;font-size:14px;line-height:1.7;color:var(--muted)}
+.byline span{white-space:nowrap}
+.byline a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.byline time{font-variant-numeric:tabular-nums}

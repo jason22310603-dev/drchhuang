@@ -23,3 +23,5 @@
 .byline span{white-space:nowrap}
 .byline a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .byline time{font-variant-numeric:tabular-nums}
+.article-nav{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px}
+.article-nav .btn{margin:0}

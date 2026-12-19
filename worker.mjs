@@ -1,5 +1,5 @@
 const actions = new Set(['view','line','station','yonghe','banqiao','xinzhuang','email']);
-const articles = new Set(['none','thread-lift','jowls','biostimulators','filler-safety','energy-devices']);
+const articles = new Set(['none','thread-lift','jowls','biostimulators','filler-safety','energy-devices','harmonyca']);
 const sources = new Set(['google','ai','other','unknown']);
 const automated = /bot|spider|crawler|headless|curl|wget|python|lighthouse|preview|monitor|scanner|playwright|httpclient/i;
 function reply(status) {

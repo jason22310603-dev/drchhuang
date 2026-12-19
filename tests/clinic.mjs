@@ -48,3 +48,24 @@ assert(visit('/','', '?clinic_test=1').test);
 assert(visit('/articles/jowls/',origin+'/').test);
 console.log=log;
 log('Worker and browser event tests passed');
+
+// Every listed article must survive the trip to the home page and LINE.
+const listing = readFileSync('drchhuang-venus-v2/articles/index.html','utf8');
+const items = JSON.parse(listing.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1]).mainEntity.itemListElement;
+const cards = [...listing.matchAll(/<a class="story" href="([^"]+)"><h3>(.*?)<\/h3>/g)];
+assert(cards.length > 0);
+assert.equal(items.length,cards.length);
+for (const [i,[,path,title]] of cards.entries()) {
+  const slug = path.split('/')[2];
+  assert.deepEqual(items[i],{'@type':'ListItem',position:i+1,url:origin+path,name:title});
+  visit(path, 'https://www.google.com/');
+  visit('/',origin+path);
+  listener({isTrusted:true,target:{closest:()=>({dataset:{clinic:'line'}})}});
+  const headers = posts.at(-1);
+  assert.equal(headers['X-Clinic-Article'],slug);
+  console.log = v => logs.push(v);
+  try { assert.equal(await send(headers),204); } finally { console.log=log; }
+  assert.equal(logs.at(-1).article,slug);
+  assert.equal(logs.at(-1).action,'line');
+}
+log('Article list and attribution verified: '+cards.length);

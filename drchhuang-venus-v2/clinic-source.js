@@ -18,7 +18,7 @@
     else if (/(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(host)) source = 'ai';
     else source = 'other';
   }
-  const match = location.pathname.match(/^\/articles\/(thread-lift|jowls|biostimulators|filler-safety|energy-devices)\/$/);
+  const match = location.pathname.match(/^\/articles\/(thread-lift|jowls|biostimulators|filler-safety|energy-devices|harmonyca)\/$/);
   if (match) article = match[1];
   const data = { source, article, time: now, test };
   window.clinicSource = data;

@@ -1,6 +1,8 @@
+import { topicResult } from './topics.mjs';
 const actions = new Set(['view','line','station','yonghe','banqiao','xinzhuang','email']);
 const articles = new Set(['none','thread-lift','jowls','biostimulators','filler-safety','energy-devices','harmonyca']);
 const sources = new Set(['google','ai','other','unknown']);
+const platforms = new Set(['unknown','chatgpt','claude','perplexity','gemini','copilot','grok']);
 const automated = /bot|spider|crawler|headless|curl|wget|python|lighthouse|preview|monitor|scanner|playwright|httpclient/i;
 function reply(status) {
   return new Response(null, { status, headers: { 'Cache-Control': 'no-store',
@@ -11,6 +13,10 @@ function reply(status) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/agent-topic') {
+      if (!['GET','HEAD'].includes(request.method)) return reply(405);
+      return topicResult(url);
+    }
     if (url.pathname !== '/clinic-event') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply(405);
     const h = request.headers;
@@ -21,13 +27,15 @@ export default {
     const action = h.get('X-Clinic-Action');
     const article = h.get('X-Clinic-Article');
     const source = h.get('X-Clinic-Source');
+    const platform = h.get('X-Clinic-Platform') ?? 'unknown';
+    if (!platforms.has(platform) || (platform !== 'unknown' && source !== 'ai')) return reply(400);
     if (!actions.has(action) || !articles.has(article) || !sources.has(source)) return reply(400);
     const ua = h.get('user-agent');
     const test = h.get('X-Clinic-Mode') === 'test';
     const bot = !ua || automated.test(ua) || request.cf?.botManagement?.verifiedBot;
     if (!test && bot) return reply(204);
     console.log({ message: test ? 'clinic_test' : 'clinic_event', action,
-      article: test ? 'none' : article, source: test ? 'unknown' : source });
+      platform: test ? 'unknown' : platform, article: test ? 'none' : article, source: test ? 'unknown' : source });
     return reply(204);
   }
 };

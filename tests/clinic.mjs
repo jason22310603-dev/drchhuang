@@ -69,3 +69,26 @@ for (const [i,[,path,title]] of cards.entries()) {
   assert.equal(logs.at(-1).action,'line');
 }
 log('Article list and attribution verified: '+cards.length);
+for (const platform of ['chatgpt','claude','gemini','perplexity','copilot','grok']) {
+  visit('/articles/harmonyca/','', '?utm_source='+platform+'&private=secret');
+  visit('/',origin+'/articles/harmonyca/');
+  listener({isTrusted:true,target:{closest:()=>({dataset:{clinic:'line'}})}});
+  assert(!saved.includes('secret'));
+  console.log = v => logs.push(v);
+  try { assert.equal(await send(posts.at(-1)),204); } finally { console.log=log; }
+  assert.deepEqual(logs.at(-1),{message:'clinic_event',source:'ai',platform,article:'harmonyca',action:'line'});
+}
+assert.equal(visit('/','https://chatgpt.com/').platform,'chatgpt');
+assert.equal(visit('/','https://chatgpt.com.example.org/').platform,'unknown');
+assert.equal(await send({'X-Clinic-Platform':'secret'}),400);
+assert.equal(await send({'X-Clinic-Platform':'claude'}),400);
+import { topics } from '../topics.mjs';
+for (const [keys,,path] of topics) {
+  for (const key of keys) {
+    const response = await worker.fetch(new Request(origin+'/agent-topic?q='+encodeURIComponent(key)));
+    assert.equal(response.status,200);
+    assert((await response.text()).includes(origin+path));
+    assert.equal(response.headers.get('X-Robots-Tag'),'noindex');
+  }
+}
+assert.equal((await worker.fetch(new Request(origin+'/agent-topic?q=unknown'))).status,404);

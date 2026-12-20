@@ -8,6 +8,7 @@ function countClinicEvent(action) {
       'X-Clinic-Action': action,
       'X-Clinic-Article': fresh ? context.article : 'none',
       'X-Clinic-Source': fresh ? context.source : 'unknown',
+      'X-Clinic-Platform': fresh && context.platform || 'unknown',
       'X-Clinic-Mode': context.test || navigator.webdriver ? 'test' : 'live'
     }
   }).catch(() => {});

@@ -1,6 +1,6 @@
 import { topicResult } from './topics.mjs';
 const actions = new Set(['view','line','station','yonghe','banqiao','xinzhuang','email']);
-const articles = new Set(['none','thread-lift','jowls','biostimulators','filler-safety','energy-devices','harmonyca']);
+const articles = new Set(['none','thread-lift','jowls','biostimulators','filler-safety','energy-devices','harmonyca','nasolabial-folds']);
 const sources = new Set(['google','ai','other','unknown']);
 const platforms = new Set(['unknown','chatgpt','claude','perplexity','gemini','copilot','grok']);
 const automated = /bot|spider|crawler|headless|curl|wget|python|lighthouse|preview|monitor|scanner|playwright|httpclient/i;

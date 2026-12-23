@@ -13,6 +13,10 @@ function reply(status) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/about') {
+      url.pathname = '/about/';
+      return Response.redirect(url.href, 301);
+    }
     if (url.pathname === '/agent-topic') {
       if (!['GET','HEAD'].includes(request.method)) return reply(405);
       return topicResult(url);

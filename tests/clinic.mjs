@@ -52,7 +52,7 @@ log('Worker and browser event tests passed');
 // Every listed article must survive the trip to the home page and LINE.
 const listing = readFileSync('drchhuang-venus-v2/articles/index.html','utf8');
 const items = JSON.parse(listing.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1]).mainEntity.itemListElement;
-const cards = [...listing.matchAll(/<a class="story" href="([^"]+)"><h3>(.*?)<\/h3>/g)];
+const cards = [...listing.matchAll(/<a class="story" href="([^"]+)"><h2>(.*?)<\/h2>/g)];
 assert(cards.length > 0);
 assert.equal(items.length,cards.length);
 for (const [i,[,path,title]] of cards.entries()) {
@@ -92,3 +92,7 @@ for (const [keys,,path] of topics) {
   }
 }
 assert.equal((await worker.fetch(new Request(origin+'/agent-topic?q=unknown'))).status,404);
+
+const about = await worker.fetch(new Request(origin+'/about?ref=test'));
+assert.equal(about.status,301);
+assert.equal(about.headers.get('Location'),origin+'/about/?ref=test');

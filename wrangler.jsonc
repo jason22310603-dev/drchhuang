@@ -10,6 +10,11 @@
     ]
   },
   "main": "worker.mjs",
+  "d1_databases": [{
+    "binding": "CLINIC_DB",
+    "database_name": "drchhuang-clinic",
+    "database_id": "367a5e1a-8b54-40de-933f-ece1c7588155"
+  }],
   "observability": {
     "enabled": true,
     "logs": {

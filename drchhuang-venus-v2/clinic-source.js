@@ -3,13 +3,14 @@
   const ref = document.referrer ? new URL(document.referrer) : null;
   const now = Date.now();
   let platform = 'unknown', source = 'unknown', article = 'none';
-  let test = new URLSearchParams(location.search).get('clinic_test') === '1';
+  const mode = new URLSearchParams(location.search).get('clinic_test');
+  let test = mode === '1';
   try {
     const last = JSON.parse(sessionStorage.getItem('clinic-source'));
+    if (mode !== '0' && last?.test) test = true;
     if (ref?.origin === location.origin && last && now - last.time < 1800000) {
       source = last.source;
       platform = last.platform || 'unknown';
-      test = test || last.test;
       article = last.article;
     }
   } catch {}

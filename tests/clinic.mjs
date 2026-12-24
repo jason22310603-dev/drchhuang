@@ -3,6 +3,11 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import worker from '../worker.mjs';
 const origin = 'https://drchhuang.com';
+import { DatabaseSync } from 'node:sqlite';
+const db = new DatabaseSync(':memory:');
+db.exec(readFileSync('sql/clinic.sql','utf8'));
+const env = {CLINIC_DB:{prepare:sql=>({bind:(...args)=>({run:()=>db.prepare(sql).run(...args)})})}};
+const weekly = () => db.prepare(readFileSync('sql/weekly.sql','utf8')).get();
 const logs = [];
 const log = console.log;
 console.log = v => logs.push(v);
@@ -10,7 +15,7 @@ const send = async (overrides={},method='POST') => {
   const request = new Request(origin+'/clinic-event',{method,headers:{
     Origin:origin,'User-Agent':'Mozilla/5.0','X-Clinic-Action':'line','X-Clinic-Source':'google',
     'X-Clinic-Article':'thread-lift',...overrides}});
-  return (await worker.fetch(request)).status;
+  return (await worker.fetch(request,env)).status;
 };
 for(const action of ['line','station','banqiao','yonghe','xinzhuang','view','email']){
   assert.equal(await send({'X-Clinic-Action':action}),204);
@@ -46,6 +51,17 @@ assert.equal(visit('/','').article,'none');
 assert.equal(visit('/','https://www.google.com.tw/').source,'google');
 assert(visit('/','', '?clinic_test=1').test);
 assert(visit('/articles/jowls/',origin+'/').test);
+assert(visit('/','').test);
+assert.equal(visit('/','', '?clinic_test=0').test,false);
+assert.equal(weekly().line_clicks,1);
+const click = () => listener({isTrusted:true,target:{closest:()=>({dataset:{clinic:'line'}})}});
+click();
+click();
+for (const headers of posts.slice(-3)) await send(headers);
+assert.equal(weekly().views,2);
+assert.equal(weekly().line_clicks,3);
+assert.equal(weekly().clicked_views,1);
+assert.equal(weekly().ctr_pct,50);
 console.log=log;
 log('Worker and browser event tests passed');
 

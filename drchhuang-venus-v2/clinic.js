@@ -1,11 +1,22 @@
 const clinic = document.querySelector('.clinic');
+let viewed = false, clicked = false;
 function countClinicEvent(action) {
+  if (action === 'view') {
+    if (viewed) return;
+    viewed = true;
+  }
+  const first = action === 'line' && !clicked;
+  if (first) {
+    clicked = true;
+    if (!viewed) countClinicEvent('view');
+  }
   const context = window.clinicSource || {};
   const fresh = Date.now() - context.time < 1800000;
   fetch('/clinic-event', {
     method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
     headers: {
       'X-Clinic-Action': action,
+      'X-Clinic-First': first ? '1' : '0',
       'X-Clinic-Article': fresh ? context.article : 'none',
       'X-Clinic-Source': fresh ? context.source : 'unknown',
       'X-Clinic-Platform': fresh && context.platform || 'unknown',

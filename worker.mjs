@@ -40,6 +40,19 @@ export default {
     if (!test && bot) return reply(204);
     console.log({ message: test ? 'clinic_test' : 'clinic_event', action,
       platform: test ? 'unknown' : platform, article: test ? 'none' : article, source: test ? 'unknown' : source });
+    if (!test) {
+      const first = action === 'line' && h.get('X-Clinic-First') === '1' ? 1 : 0;
+      try {
+        await env.CLINIC_DB.prepare(`INSERT INTO clinic_daily
+          (day,article,source,platform,action,events,clicked_views)
+          VALUES(date('now','+8 hours'),?,?,?,?,1,?)
+          ON CONFLICT(day,article,source,platform,action) DO UPDATE SET
+          events=events+1, clicked_views=clicked_views+excluded.clicked_views`)
+          .bind(article, source, platform, action, first).run();
+      } catch {
+        console.error({message:'clinic_db_error'});
+      }
+    }
     return reply(204);
   }
 };

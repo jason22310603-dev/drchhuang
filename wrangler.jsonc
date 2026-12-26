@@ -23,5 +23,7 @@
       "invocation_logs": false,
       "persist": true
     }
-  }
+  },
+  "preview_urls": true,
+  "previews": {}
 }

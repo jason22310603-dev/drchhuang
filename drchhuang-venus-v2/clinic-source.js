@@ -35,7 +35,7 @@
       break;
     }
   }
-  const match = location.pathname.match(/^\/articles\/(thread-lift|jowls|biostimulators|filler-safety|energy-devices|harmonyca|nasolabial-folds|tear-trough)\/$/);
+  const match = location.pathname.match(/^\/articles\/(thread-lift|jowls|biostimulators|filler-safety|energy-devices|harmonyca|nasolabial-folds|tear-trough|ozempic-face)\/$/);
   if (match) article = match[1];
   const data = { source, platform, article, time: now, test };
   window.clinicSource = data;
